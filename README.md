@@ -2,8 +2,6 @@
 
 > **Business Goal:** Coordinate an autonomous workforce of 36+ specialized AI agents across six distinct departments (Engineering, Marketing, Operations, Finance, Legal, Analytics) from one self-hosted control plane. Provide real-time operational telemetry, department-level compute budget caps, visual task decomposition, and human-in-the-loop approvals without SaaS lock-in.
 
-**Role & Scope:** Sole Architect & Full-Stack Engineer (100% 0-to-1 build: system specs, relational schema, multi-runtime agent engine, custom UI engines, self-hosted Docker infrastructure, and DigitalOcean production deployment via Linux SSH).
-
 **Status:** Client engagement (MVP). Phase 1 is delivered, deployed, and accepted. UI screenshots of the operational platform are provided below to showcase the architecture and interface. Client proprietary source code remains private; this repository serves as the technical case study and invariant verification specification.
 
 **Scale (measured at `HEAD`):** `574` files · `~96,000` lines of application, engine, schema, and verification code · `39` Prisma models · `26` enums · `17` migrations · `97` executable verification & invariant scripts.
@@ -75,7 +73,7 @@ The product needed React 19 / Next.js App Router and strict relational tenancy; 
 ## 4. Full-Stack Implementation & Custom UI Engines
 
 ### Custom 2D Canvas Office Visualizer
-Rather than pulling in heavyweight 3D game engines (such as Three.js or Unity WebGL) that inflate bundle sizes and drain mobile CPU, I engineered a bespoke 2D canvas and CSS grid visualizer:
+Rather than pulling in heavyweight 3D game engines (such as Three.js or Unity WebGL) that inflate bundle sizes and drain mobile CPU, the platform utilizes a bespoke 2D canvas and CSS grid visualizer:
 * Renders agent physical coordinates, movement transitions, desk occupancy, and department grouping at 60 FPS with minimal memory overhead.
 * Maps live WebSocket and SSE agent status signals (`WORKING`, `QUEUED`, `BLOCKED`, `IN_MEETING`) directly to spatial presence.
 
@@ -85,7 +83,7 @@ To visualize complex agent hierarchies, parallel workstreams, and circular feedb
 * Accurately renders execution status along graph edges with sub-pixel alignment, verified by automated Playwright bounding-box assertions.
 
 ### Low-Latency Voice Interface (LiveKit WebRTC)
-* Designed a direct voice interface utilizing LiveKit WebRTC with client-side token scoping.
+* Direct voice interface utilizing LiveKit WebRTC with client-side token scoping.
 * Supports push-to-talk and voice-activity detection, routing spoken turns through Deepgram STT and ElevenLabs TTS with execution latency under 800ms.
 
 ---
