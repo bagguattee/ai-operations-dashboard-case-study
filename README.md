@@ -1,5 +1,10 @@
 # Autonomous Company OS & Virtual Office - Engineering Case Study
 
+**Role:** Sole Founding Engineer & Systems Architect (100% Solo Design, Implementation & Deployment)
+Scope: Architecture · Full-Stack Next.js 16/React 19 · Python Engine & MCPs · WebRTC Voice · Postgres DB · DigitalOcean Linux SSH Infrastructure · 97 Invariant Gates
+
+Executive Summary: Turned raw, ambitious client specifications into an end-to-end autonomous company operating system: 36+ AI agents across 6 departments with real-time 2D spatial presence, multi-provider failover, strict DB-isolated runtimes, and self-healing execution loops. Built entirely from scratch as an individual engineer.
+
 > **Business Goal:** Coordinate an autonomous workforce of 36+ specialized AI agents across six distinct departments (Engineering, Marketing, Operations, Finance, Legal, Analytics) from one self-hosted control plane. Provide real-time operational telemetry, department-level compute budget caps, visual task decomposition, and human-in-the-loop approvals without SaaS lock-in.
 
 **Status:** Client engagement (MVP). Phase 1 is delivered, deployed, and accepted. UI screenshots of the operational platform are provided below to showcase the architecture and interface. Client proprietary source code remains private; this repository serves as the technical case study and invariant verification specification.
