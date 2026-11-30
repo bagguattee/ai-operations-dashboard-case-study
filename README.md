@@ -161,4 +161,4 @@ The dashboard renders its own live gap list from a single source file (`src/lib/
 
 ## Why There Are No Screenshots or Repo Link Here
 
-The interface, product name, and source code belong to the client, so they stay private. What I can share publicly is the architecture, the security and data invariants, the real bugs caught against live systems, and the verification methodology. Happy to walk through the architecture and run the verification checks live on a call.
+The interface, product name, and source code stay private. What I can share publicly is the architecture, the security and data invariants, the real bugs caught against live systems, and the verification methodology. Happy to walk through the architecture and run the verification checks live on a call.
