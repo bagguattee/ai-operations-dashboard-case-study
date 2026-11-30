@@ -1,4 +1,4 @@
-# Jarvis: Autonomous Company OS & Virtual Office - Engineering Case Study
+Autonomous Company OS & Virtual Office - Engineering Case Study
 
 > **Business Goal:** Coordinate an autonomous workforce of 36+ specialized AI agents across six distinct departments (Engineering, Marketing, Operations, Finance, Legal, Analytics) from one self-hosted control plane. Provide real-time operational telemetry, department-level compute budget caps, visual task decomposition, and human-in-the-loop approvals without SaaS lock-in.
 
@@ -183,18 +183,9 @@ All library checks passed.
 
 ---
 
-## 10. What Isn't Built (Published Honestly Inside the App)
 
-The dashboard renders its own live gap list from a single source file (`src/lib/build-gaps.ts`) so nothing is quietly stubbed:
 
-* **Telephony / SIP escalation:** LiveKit voice rooms work in-browser, but PSTN phone calls and SMS escalation are not wired (the voice escalation rung explicitly reports itself unbuilt).
-* **Self-running autonomous loop:** Backlog queuing, cancellation, and resume work, but automatic test-signal chaining between finished tasks is scoped for Phase 2.
-* **UI connection manager & live connectors:** MCP servers are read-only in the UI (added via engine registry); third-party Activepieces connectors await a client-provisioned instance, and outbound invite emails fall back to displaying a temporary password until a mail provider key is supplied.
-* **Permanent knowledge deletion & scheduled backups:** Entries archive and restore cleanly; hard deletion and automated backup alerting are pending client product decisions.
-
----
-
-## 11. Tech Stack
+## 10. Tech Stack
 
 | Layer | Technology |
 | :--- | :--- |
@@ -206,6 +197,6 @@ The dashboard renders its own live gap list from a single source file (`src/lib/
 
 ---
 
-## 12. Visual Artifacts & Proprietary IP Boundary
+## 11. Visual Artifacts & Proprietary IP Boundary
 
 UI screenshots are included above to demonstrate the custom 2D canvas visualizer, SVG dependency graph engine, and executive command center. The client's underlying proprietary application source code and private credentials remain strictly protected and unindexed; this repository serves as the architecture case study, invariant verification methodology, and technical specification.
