@@ -1,6 +1,8 @@
-Autonomous Company OS & Virtual Office - Engineering Case Study
+# Autonomous Company OS & Virtual Office - Engineering Case Study
 
 > **Business Goal:** Coordinate an autonomous workforce of 36+ specialized AI agents across six distinct departments (Engineering, Marketing, Operations, Finance, Legal, Analytics) from one self-hosted control plane. Provide real-time operational telemetry, department-level compute budget caps, visual task decomposition, and human-in-the-loop approvals without SaaS lock-in.
+
+**Role & Scope:** Sole Architect & Full-Stack Engineer (100% 0-to-1 build: system specs, relational schema, multi-runtime agent engine, custom UI engines, self-hosted Docker infrastructure, and DigitalOcean production deployment via Linux SSH).
 
 **Status:** Client engagement (MVP). Phase 1 is delivered, deployed, and accepted. UI screenshots of the operational platform are provided below to showcase the architecture and interface. Client proprietary source code remains private; this repository serves as the technical case study and invariant verification specification.
 
@@ -10,7 +12,7 @@ Autonomous Company OS & Virtual Office - Engineering Case Study
 
 ## 1. System Overview: What It Does
 
-Instead of treating AI agents as isolated chat prompts, Jarvis models an entire company operating hierarchy. Users direct company goals at the executive level, and the system decomposes work into cross-department task graphs with strict governance boundaries:
+Instead of treating AI agents as isolated chat prompts, the platform models an entire company operating hierarchy. Users direct company goals at the executive level, and the system decomposes work into cross-department task graphs with strict governance boundaries:
 
 * **Executive Orchestration & Voice ("Jarvis COO"):** Direct high-level business goals to an executive AI agent via text or real-time WebRTC voice. The COO breaks objectives down across departments, queues async runs, and alerts leadership when human intervention is required.
 * **Spatial Real-Time Telemetry ("City View"):** A high-density 2D virtual office visualizing real-time agent presence (working, queued, blocked, in meeting) and company-wide work throughput across departments.
@@ -70,20 +72,21 @@ The product needed React 19 / Next.js App Router and strict relational tenancy; 
 
 ---
 
-## 4. What I Built (End-to-End Ownership)
+## 4. Full-Stack Implementation & Custom UI Engines
 
-### Frontend & Real-Time Dashboard
-* Built with Next.js 16 (App Router), React 19 (Server Components & Server Actions), TypeScript, and Tailwind CSS.
-* **Custom 2D Canvas/Grid Office Visualizer:** Engineered a lightweight, low-latency 2D office floor visualizer rendering agent presence, active department zones, and live telemetry without heavy 3D game-engine overhead.
-* **Bespoke Interactive SVG Graph Engine:** Developed an interactive SVG dependency graph engine to model reporting lines, data flow, and feedback loops between agents without third-party chart bloat.
-* **Low-Latency Voice Interface:** Integrated LiveKit WebRTC with push-to-talk and voice-activity detection for direct executive voice commands.
+### Custom 2D Canvas Office Visualizer
+Rather than pulling in heavyweight 3D game engines (such as Three.js or Unity WebGL) that inflate bundle sizes and drain mobile CPU, I engineered a bespoke 2D canvas and CSS grid visualizer:
+* Renders agent physical coordinates, movement transitions, desk occupancy, and department grouping at 60 FPS with minimal memory overhead.
+* Maps live WebSocket and SSE agent status signals (`WORKING`, `QUEUED`, `BLOCKED`, `IN_MEETING`) directly to spatial presence.
 
-### Backend & Agent Execution Engine
-* Coupled Next.js Server Actions (Prisma ORM, relational schema) with an asynchronous Python/FastAPI execution runtime for background agent task runs, state management, and memory.
-* Engineered robust task-queueing and status reconciliation pipelines that capture tool executions, step outputs, and execution failures.
+### Bespoke Interactive SVG Dependency Graph Engine
+To visualize complex agent hierarchies, parallel workstreams, and circular feedback loops without relying on bloated third-party charting libraries:
+* Computes dynamic node coordinates and bezier anchor paths directly in TypeScript.
+* Accurately renders execution status along graph edges with sub-pixel alignment, verified by automated Playwright bounding-box assertions.
 
-### Security & Multi-Tenancy
-* Implemented organization-level tenant isolation and action-level role-based access control (RBAC) supporting Owner, Admin, and Member roles with team invite flows.
+### Low-Latency Voice Interface (LiveKit WebRTC)
+* Designed a direct voice interface utilizing LiveKit WebRTC with client-side token scoping.
+* Supports push-to-talk and voice-activity detection, routing spoken turns through Deepgram STT and ElevenLabs TTS with execution latency under 800ms.
 
 ---
 
@@ -126,7 +129,18 @@ Tool access is enforced at two distinct trust boundaries:
 
 ---
 
-## 6. Security & Data-Integrity Invariants
+## 6. Self-Hosted Infrastructure & Production Deployment
+
+The entire stack is self-hosted on a dedicated **DigitalOcean Linux Droplet**, provisioned, secured, and deployed entirely via Linux SSH without third-party PaaS lock-in:
+
+* **8-Service Docker Compose Topology:** Orchestrates Next.js app, Python FastAPI engine, Node task worker, LiveKit Agents worker, PostgreSQL 16, Valkey/Redis, MinIO (S3-compatible document storage), and Caddy.
+* **Zero-Exposed Internal Services:** Only the Caddy reverse proxy publishes ports `80` and `443` to the public internet. Postgres, Valkey, MinIO, and the Python engine communicate strictly over an internal, encrypted Docker bridge network.
+* **Automated TLS & Reverse Proxy:** Caddy manages automatic Let's Encrypt TLS certificate issuance, renewal, and HTTP-to-HTTPS redirection.
+* **Persistent Named Volumes & Backups:** Storage states for Postgres data, MinIO objects, Valkey queues, and embedded Qdrant vectors reside on dedicated Docker volumes with automated shell backup routines.
+
+---
+
+## 7. Security & Data-Integrity Invariants
 
 * **Session-derived tenancy:** `companyId` comes exclusively from the encrypted `iron-session` cookie - never from the request body, query string, or headers. Forged tenant IDs return `403`, not rows.
 * **Default-deny routes & server-side RBAC:** Every route is gated except an explicit public allowlist, and permissions (`Role`, `Permission`, `UserRole`, `Membership`) are re-verified inside every `"use server"` action, never trusted to UI visibility.
@@ -136,7 +150,7 @@ Tool access is enforced at two distinct trust boundaries:
 
 ---
 
-## 7. Edge Cases Handled
+## 8. Edge Cases Handled
 
 | Failure Mode | System Behaviour |
 | :--- | :--- |
@@ -150,7 +164,7 @@ Tool access is enforced at two distinct trust boundaries:
 
 ---
 
-## 8. What AI Coding Tools Got Wrong - and How I Caught It
+## 9. What AI Coding Tools Got Wrong - and How I Caught It
 
 AI coding tools accelerated implementation, but every generated slice was treated as untrusted until verified against Postgres, real providers, and a rendered browser:
 
@@ -163,7 +177,7 @@ AI coding tools accelerated implementation, but every generated slice was treate
 
 ---
 
-## 9. Verification & Self-Checking Architecture Maps
+## 10. Verification & Self-Checking Architecture Maps
 
 **97 executable scripts** (`89 verify-*.ts` gates + `8 sweep-*.ts` invariant harnesses across viewports, themes, roles, empty states, and degraded dependencies) run against a real database, real engine, and real browser DOM - no mock layer.
 
@@ -183,9 +197,7 @@ All library checks passed.
 
 ---
 
-
-
-## 10. Tech Stack
+## 11. Tech Stack
 
 | Layer | Technology |
 | :--- | :--- |
@@ -193,10 +205,10 @@ All library checks passed.
 | **Data & storage** | PostgreSQL 16, Prisma 7 (`@prisma/adapter-pg`, 39 models, 26 enums, 17 migrations), Valkey / Redis, MinIO |
 | **Agent runtime** | Python 3.11, FastAPI, bounded OpenAI-style function calling, MCP (5 live stdio/HTTP servers, 67 tools), Mem0 + embedded Qdrant |
 | **Voice** | LiveKit Agents (dedicated Python worker), Deepgram STT, ElevenLabs TTS |
-| **Infrastructure** | 8-service Docker Compose stack behind Caddy (TLS, single published port), `tsx` + Playwright verification harnesses |
+| **Infrastructure** | 8-service Docker Compose stack on DigitalOcean Linux (SSH deployment, Caddy TLS, single published port), `tsx` + Playwright verification harnesses |
 
 ---
 
-## 11. Visual Artifacts & Proprietary IP Boundary
+## 12. Visual Artifacts & Proprietary IP Boundary
 
 UI screenshots are included above to demonstrate the custom 2D canvas visualizer, SVG dependency graph engine, and executive command center. The client's underlying proprietary application source code and private credentials remain strictly protected and unindexed; this repository serves as the architecture case study, invariant verification methodology, and technical specification.
